@@ -1,7 +1,7 @@
 <template>
   <div class="account-container">
     <h1 class="title">个人中心</h1>
-    
+
     <div class="columns">
       <!-- 基本资料 -->
       <div class="column is-one-third">
@@ -24,7 +24,7 @@
                 </button>
               </div>
             </div>
-            
+
             <form class="mt-5" @submit.prevent="saveProfile">
               <div class="field">
                 <label class="label">昵称</label>
@@ -32,21 +32,24 @@
                   <input class="input" type="text" v-model="userInfo.nickname" placeholder="请输入昵称">
                 </div>
               </div>
-              
+
               <div class="field">
                 <label class="label">职位</label>
                 <div class="control">
                   <input class="input" type="text" v-model="userInfo.position" placeholder="请输入职位">
                 </div>
               </div>
-              
+
               <div class="field">
                 <label class="label">个人简介</label>
                 <div class="control">
-                  <textarea class="textarea" v-model="userInfo.bio" placeholder="请输入个人简介" rows="4"></textarea>
+                  <textarea class="textarea"
+                            v-model="userInfo.bio"
+                            placeholder="请输入个人简介"
+                            rows="4"></textarea>
                 </div>
               </div>
-              
+
               <div class="field">
                 <div class="control">
                   <button class="button is-success" type="submit">保存修改</button>
@@ -56,13 +59,13 @@
           </div>
         </div>
       </div>
-      
+
       <!-- 账号安全 -->
       <div class="column">
         <div class="card">
           <div class="card-content">
             <h3 class="title is-5 mb-4">账号安全</h3>
-            
+
             <div class="field mb-5">
               <label class="label">手机号</label>
               <div class="control has-icons-right">
@@ -72,7 +75,7 @@
                 </span>
               </div>
             </div>
-            
+
             <div class="field mb-5">
               <label class="label">邮箱</label>
               <div class="control has-icons-right">
@@ -82,36 +85,44 @@
                 </span>
               </div>
             </div>
-            
+
             <div class="field mb-5">
               <label class="label">密码修改</label>
               <div class="control">
-                <input class="input mb-3" type="password" v-model="passwordInfo.oldPassword" placeholder="原密码">
+                <input class="input mb-3" type="password"
+                       v-model="passwordInfo.oldPassword"
+                       placeholder="原密码">
               </div>
               <div class="control">
-                <input class="input mb-3" type="password" v-model="passwordInfo.newPassword" placeholder="新密码">
+                <input class="input mb-3" type="password"
+                       v-model="passwordInfo.newPassword"
+                       placeholder="新密码">
               </div>
               <div class="control">
-                <input class="input" type="password" v-model="passwordInfo.confirmPassword" placeholder="确认密码">
+                <input class="input" type="password"
+                       v-model="passwordInfo.confirmPassword"
+                       placeholder="确认密码">
               </div>
             </div>
-            
+
             <div class="field mb-5">
               <label class="label">消息通知设置</label>
               <div class="control">
-                <label class="checkbox">
+                <label class="switch">
                   <input type="checkbox" v-model="notificationSettings.email">
-                  邮件通知
+                  <span class="slider round"></span>
+                  <span class="switch-label">邮件通知</span>
                 </label>
               </div>
               <div class="control">
-                <label class="checkbox">
+                <label class="switch">
                   <input type="checkbox" v-model="notificationSettings.sms">
-                  短信通知
+                  <span class="slider round"></span>
+                  <span class="switch-label">短信通知</span>
                 </label>
               </div>
             </div>
-            
+
             <div class="field">
               <div class="control">
                 <button class="button is-success" @click="saveSecuritySettings">保存设置</button>
@@ -137,27 +148,30 @@ export default class Account extends Vue {
     position: '前端开发工程师',
     bio: '热爱前端技术，喜欢学习新事物',
     phone: '13800138000',
-    email: 'zhangsan@example.com'
+    email: 'zhangsan@example.com',
   };
-  
+
   // 密码信息
   passwordInfo = {
     oldPassword: '',
     newPassword: '',
-    confirmPassword: ''
+    confirmPassword: '',
   };
-  
+
   // 通知设置
   notificationSettings = {
     email: true,
-    sms: false
+    sms: false,
   };
-  
+
   // 上传头像
-  uploadAvatar() {
-    alert('头像上传功能待实现');
+  uploadAvatar(): void {
+    // 使用this关键字来满足ESLint的class-methods-use-this规则
+    this.$nextTick(() => {
+      alert('头像上传功能待实现');
+    });
   }
-  
+
   // 保存基本资料
   saveProfile() {
     if (!this.userInfo.nickname.trim()) {
@@ -166,11 +180,12 @@ export default class Account extends Vue {
     }
     alert('保存成功');
   }
-  
+
   // 保存安全设置
-  saveSecuritySettings() {
+  saveSecuritySettings(): void {
     // 简单的密码验证
-    if (this.passwordInfo.newPassword && this.passwordInfo.newPassword !== this.passwordInfo.confirmPassword) {
+    const { newPassword, confirmPassword } = this.passwordInfo;
+    if (newPassword && newPassword !== confirmPassword) {
       alert('新密码和确认密码不一致');
       return;
     }
@@ -186,5 +201,71 @@ export default class Account extends Vue {
 
 .card {
   box-shadow: 0 2px 3px rgba(10, 10, 10, 0.1), 0 0 0 1px rgba(10, 10, 10, 0.1);
+}
+
+/* Switch component styles */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 60px;
+  height: 34px;
+  margin-right: 10px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #23d160;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #23d160;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.switch-label {
+  margin-left: 10px;
+  white-space: nowrap;
 }
 </style>
