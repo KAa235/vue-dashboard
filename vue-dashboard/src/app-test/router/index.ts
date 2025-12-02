@@ -15,6 +15,11 @@ const routes: Array<RouteConfig> = [
     component: () => import('../views/About.vue'),
   },
   {
+    path: '/tasks',
+    name: 'Tasks',
+    component: () => import('../views/Tasks.vue'),
+  },
+  {
     path: '/account',
     name: 'Account',
     component: () => import('../views/Account.vue'),
