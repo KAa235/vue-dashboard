@@ -20,6 +20,16 @@
         <span>About</span>
       </button>
     </router-link>
+    <router-link to="/tasks">
+      <button
+        class="button is-medium is-fullwidth is-rounded is-white margin-btn"
+      >
+        <span class="icon is-medium">
+          <i class="mdi mdi-24px mdi-format-list-bulleted"></i>
+        </span>
+        <span>任务看板</span>
+      </button>
+    </router-link>
     <router-link to="/account">
       <button
         class="button is-medium is-fullwidth is-rounded is-white margin-btn"
