@@ -59,5 +59,8 @@
       "vue-cli-service lint",
       "git add"
     ]
+  },
+  "dependencies": {
+    "element-ui": "^2.15.14"
   }
 }

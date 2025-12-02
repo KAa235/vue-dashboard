@@ -40,6 +40,16 @@
         <span>Statistics</span>
       </button>
     </router-link>
+    <router-link to="/users">
+      <button
+        class="button is-medium is-fullwidth is-rounded is-white margin-btn"
+      >
+        <span class="icon is-medium">
+          <i class="mdi mdi-24px mdi-account-group"></i>
+        </span>
+        <span>Users</span>
+      </button>
+    </router-link>
   </div>
 </template>
 
