@@ -17,5 +17,9 @@ module.exports = {
     'no-debugger': process.env.NODE_ENV === 'production' ? 'warn' : 'off',
     'no-unused-vars': 'off',
     'import/no-extraneous-dependencies': 'off',
+    'max-len': 'warn',
+    'comma-dangle': 'warn',
+    'class-methods-use-this': 'off',
+    'no-alert': 'off',
   },
 };
