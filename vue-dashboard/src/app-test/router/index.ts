@@ -24,6 +24,11 @@ const routes: Array<RouteConfig> = [
     name: 'Statistics',
     component: () => import('../views/Statistics.vue'),
   },
+  {
+    path: '/users',
+    name: 'Users',
+    component: () => import('../views/Users.vue'),
+  },
 ];
 
 const router = new VueRouter({
